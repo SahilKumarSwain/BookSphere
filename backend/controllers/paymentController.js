@@ -8,11 +8,18 @@ const Transaction = require("../models/Transaction");
 // ==========================================
 // CREATE RAZORPAY ORDER
 // ==========================================
-console.log("CREATE RAZORPAY ORDER FUNCTION CALLED");
 const createRazorpayOrder = async (req, res) => {
   try {
+    // Razorpay is optional. Online payments are disabled
+    // when credentials are not configured.
+    if (!razorpay) {
+      return res.status(503).json({
+        success: false,
+        message: "Online payments are currently unavailable."
+      });
+    }
+
     const { fineId } = req.body;
-    console.log("Fine ID:", fineId);
 
     if (!fineId) {
       return res.status(400).json({
@@ -22,7 +29,6 @@ const createRazorpayOrder = async (req, res) => {
     }
 
     const fine = await Fine.findById(fineId);
-    console.log("Fine found:", fine);
 
     if (!fine) {
       return res.status(404).json({
@@ -59,7 +65,6 @@ const createRazorpayOrder = async (req, res) => {
     const amountInPaise = Math.round(fine.balance * 100);
 
     const order = await razorpay.orders.create({
-        
       amount: amountInPaise,
       currency: "INR",
       receipt: `BS-${Date.now()}`,
@@ -91,9 +96,11 @@ const createRazorpayOrder = async (req, res) => {
     });
 
   } catch (error) {
+    console.error("CREATE RAZORPAY ORDER ERROR:", error);
+
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message || "Unable to create payment order."
     });
   }
 };
@@ -101,9 +108,17 @@ const createRazorpayOrder = async (req, res) => {
 // ==========================================
 // VERIFY RAZORPAY PAYMENT
 // ==========================================
-
 const verifyRazorpayPayment = async (req, res) => {
   try {
+    // Razorpay is optional. Online payments are disabled
+    // when credentials are not configured.
+    if (!razorpay) {
+      return res.status(503).json({
+        success: false,
+        message: "Online payments are currently unavailable."
+      });
+    }
+
     const {
       razorpay_order_id,
       razorpay_payment_id,
@@ -253,11 +268,11 @@ const verifyRazorpayPayment = async (req, res) => {
     });
 
   } catch (error) {
-    console.error("RAZORPAY ORDER ERROR:", error);
+    console.error("RAZORPAY PAYMENT VERIFICATION ERROR:", error);
 
     return res.status(500).json({
       success: false,
-      message: error.message || "Razorpay order creation failed."
+      message: error.message || "Payment verification failed."
     });
   }
 };
@@ -265,7 +280,6 @@ const verifyRazorpayPayment = async (req, res) => {
 // ==========================================
 // EXPORT CONTROLLERS
 // ==========================================
-
 module.exports = {
   createRazorpayOrder,
   verifyRazorpayPayment
