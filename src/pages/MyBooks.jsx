@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { BookOpen, RefreshCw } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/borrows/my-books";
+const API_URL = "http://https://booksphere-backend-gz16.onrender.com/api/borrows/my-books";
 
 function MyBooks() {
   const [borrows, setBorrows] = useState([]);

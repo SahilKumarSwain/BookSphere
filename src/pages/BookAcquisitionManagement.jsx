@@ -7,7 +7,7 @@ import {
   BookOpen
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://booksphere-backend-gz16.onrender.com/api";
 
 function BookAcquisitionManagement() {
   const [requests, setRequests] = useState([]);
@@ -43,7 +43,7 @@ function BookAcquisitionManagement() {
 
       setRequests(data.requests || []);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -56,7 +56,11 @@ function BookAcquisitionManagement() {
   const handleReview = async (requestId, status) => {
     const action = status === "approved" ? "approve" : "reject";
 
-    if (!window.confirm(`Are you sure you want to ${action} this suggestion?`)) {
+    if (
+      !window.confirm(
+        `Are you sure you want to ${action} this suggestion?`
+      )
+    ) {
       return;
     }
 
@@ -93,9 +97,11 @@ function BookAcquisitionManagement() {
         )
       );
 
-      setMessage(data.message || "Suggestion reviewed successfully.");
+      setMessage(
+        data.message || "Suggestion reviewed successfully."
+      );
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Something went wrong.");
     } finally {
       setReviewingId("");
     }
@@ -159,7 +165,9 @@ function BookAcquisitionManagement() {
         <div className="books-page-header">
           <div>
             <h3>Student Suggestions</h3>
-            <p>Approve or reject pending book suggestions.</p>
+            <p>
+              Approve or reject pending book suggestions.
+            </p>
           </div>
 
           <select
@@ -235,7 +243,9 @@ function BookAcquisitionManagement() {
                     </td>
 
                     <td>
-                      {new Date(request.createdAt).toLocaleDateString()}
+                      {new Date(
+                        request.createdAt
+                      ).toLocaleDateString()}
                     </td>
 
                     <td>
@@ -278,11 +288,13 @@ function BookAcquisitionManagement() {
 
                     <td>
                       {request.status === "pending" ? (
-                        <div style={{
-                          display: "flex",
-                          gap: "8px",
-                          flexWrap: "wrap"
-                        }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            gap: "8px",
+                            flexWrap: "wrap"
+                          }}
+                        >
                           <button
                             className="add-book-btn"
                             disabled={reviewingId === request._id}
@@ -323,4 +335,3 @@ function BookAcquisitionManagement() {
 }
 
 export default BookAcquisitionManagement;
-

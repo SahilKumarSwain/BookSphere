@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import "./MyProfile.css";
 
-const API_URL = "http://localhost:5000/api/students/my-profile";
+const API_URL = "http://https://booksphere-backend-gz16.onrender.com/api/students/my-profile";
 
 function MyProfile() {
   const [student, setStudent] = useState(null);

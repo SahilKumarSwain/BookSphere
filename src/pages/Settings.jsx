@@ -106,7 +106,7 @@ export default function Settings() {
       setPasswordLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/change-password",
+        "http://https://booksphere-backend-gz16.onrender.com/api/auth/change-password",
         {
           method: "PUT",
           headers: {

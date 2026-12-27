@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Wallet, RefreshCw } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/fines/my-fines";
+const API_URL = "http://https://booksphere-backend-gz16.onrender.com/api/fines/my-fines";
 
 function MyFines() {
   const [fines, setFines] = useState([]);
