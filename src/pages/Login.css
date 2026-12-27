@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+  background: #e8e9ed;
+  font-family: Arial, sans-serif;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 1450px;
+  min-height: 650px;
+  background: #ffffff;
+  border-radius: 25px;
+  padding: 24px;
+  display: flex;
+  gap: 45px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* LEFT IMAGE */
+
+.login-image-section {
+  width: 53%;
+  min-height: 560px;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.library-tree-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* RIGHT LOGIN SECTION */
+
+.login-form-section {
+  width: 47%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+}
+
+.login-content {
+  width: 100%;
+  max-width: 390px;
+}
+
+/* BRAND */
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 35px;
+  color: #164c68;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #078dbb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HEADING */
+
+.login-content h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #17212d;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  color: #999999;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+/* SOCIAL LOGIN */
+
+.social-login {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.social-btn {
+  flex: 1;
+  height: 38px;
+  border: 1px solid #e5e5e5;
+  background: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.facebook-icon {
+  color: #1877f2;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.google-icon {
+  color: #db4437;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* DIVIDER */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #777;
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #eeeeee;
+}
+
+/* INPUTS */
+
+.login-content form > label {
+  display: block;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  height: 46px;
+  width: 100%;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #999;
+}
+
+.input-wrapper:focus-within {
+  border-color: #078cc5;
+  box-shadow: 0 0 0 2px rgba(7, 140, 197, 0.08);
+}
+
+.input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #333;
+  background: transparent;
+}
+
+.input-wrapper input::placeholder {
+  color: #b5b5b5;
+}
+
+/* PASSWORD EYE */
+
+.password-toggle {
+  border: none;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  display: flex;
+}
+
+/* LOGIN OPTIONS */
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -8px 0 22px;
+  font-size: 11px;
+}
+
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #555;
+  cursor: pointer;
+}
+
+.remember-label input {
+  accent-color: #078cc5;
+}
+
+.forgot-password {
+  background: none;
+  border: none;
+  color: #078cc5;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: #078cc5;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-button:hover {
+  background: #0675a7;
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ERROR */
+
+.login-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+/* SIGNUP */
+
+.signup-text {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  margin-top: 28px;
+}
+
+.signup-text span {
+  color: #078cc5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+  .login-page {
+    padding: 20px;
+  }
+
+  .login-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .login-image-section {
+    width: 100%;
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .login-form-section {
+    width: 100%;
+    padding: 25px 15px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .login-page {
+    padding: 12px;
+  }
+
+  .login-container {
+    padding: 12px;
+  }
+
+  .login-image-section {
+    min-height: 200px;
+    height: 200px;
+  }
+
+  .login-content h2 {
+    font-size: 21px;
+  }
+
+  .social-login {
+    gap: 8px;
+  }
+
+}
