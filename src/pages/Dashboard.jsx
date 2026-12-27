@@ -50,8 +50,8 @@ function Dashboard() {
       setError("");
 
       const [booksData, studentsData] = await Promise.all([
-        fetchJSON("http://https://booksphere-backend-gz16.onrender.com/api/books"),
-        fetchJSON("http://https://booksphere-backend-gz16.onrender.com/api/students")
+        fetchJSON("https://booksphere-backend-gz16.onrender.com/api/books"),
+        fetchJSON("https://booksphere-backend-gz16.onrender.com/api/students")
       ]);
 
       const bookList = Array.isArray(booksData)

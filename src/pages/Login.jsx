@@ -24,8 +24,7 @@ function Login({ onLogin }) {
 
     try {
       const response = await fetch(
-        "http://https://booksphere-backend-gz16.onrender.com/api/auth/login",
-        {
+"https://booksphere-backend-gz16.onrender.com/api/auth/login",        {
           method: "POST",
           headers: {
             "Content-Type": "application/json"

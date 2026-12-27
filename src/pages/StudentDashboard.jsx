@@ -9,7 +9,7 @@ import {
   ArrowRight
 } from "lucide-react";
 
-const BASE_URL = "http://https://booksphere-backend-gz16.onrender.com/api";
+const BASE_URL = "https://booksphere-backend-gz16.onrender.com/api";
 
 function StudentDashboard({ user, onNavigate }) {
   const [books, setBooks] = useState([]);

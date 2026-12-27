@@ -7,7 +7,7 @@ import {
   Send
 } from "lucide-react";
 
-const API_URL = "http://https://booksphere-backend-gz16.onrender.com/api";
+const API_URL = "https://booksphere-backend-gz16.onrender.com/api";
 
 function BrowseBooks() {
   const [inventory, setInventory] = useState([]);

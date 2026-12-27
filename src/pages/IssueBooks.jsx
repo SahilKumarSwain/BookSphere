@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./IssueBooks.css";
 
-const API_URL = "http://https://booksphere-backend-gz16.onrender.com/api";
+const API_URL = "https://booksphere-backend-gz16.onrender.com/api";
 
 function IssueBooks() {
   const [students, setStudents] = useState([]);

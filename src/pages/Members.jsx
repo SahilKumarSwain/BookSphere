@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-const API_URL = "http://https://booksphere-backend-gz16.onrender.com/api";
+const API_URL = "https://booksphere-backend-gz16.onrender.com/api";
 
 function Members() {
   const [students, setStudents] = useState([]);

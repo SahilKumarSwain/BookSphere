@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { ClipboardList, RefreshCw } from "lucide-react";
 
-const API_URL = "http://https://booksphere-backend-gz16.onrender.com/api/requests/my-requests";
+const API_URL = "https://booksphere-backend-gz16.onrender.com/api/requests/my-requests";
 
 function MyRequests() {
   const [requests, setRequests] = useState([]);
