@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   Library,
@@ -9,6 +10,10 @@ import {
 
 import "./Login.css";
 
+// Backend API URL
+const API_URL =
+  "https://booksphere-backend-gz16.onrender.com/api";
+
 function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,39 +24,61 @@ function Login({ onLogin }) {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
     setError("");
     setLoading(true);
 
     try {
       const response = await fetch(
-"https://booksphere-backend-gz16.onrender.com/api/auth/login",        {
+        `${API_URL}/auth/login`,
+        {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({ email, password })
+          body: JSON.stringify({
+            email: email.trim(),
+            password
+          })
         }
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Login failed");
+        throw new Error(
+          data.message || "Login failed"
+        );
       }
 
+      // Store authentication details
       localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
 
+      localStorage.setItem(
+        "user",
+        JSON.stringify(data.user)
+      );
+
+      // Remember email if selected
       if (rememberMe) {
-        localStorage.setItem("rememberedEmail", email);
+        localStorage.setItem(
+          "rememberedEmail",
+          email.trim()
+        );
       } else {
         localStorage.removeItem("rememberedEmail");
       }
 
+      // Notify parent component
       onLogin(data.user);
 
     } catch (err) {
-      setError(err.message || "Unable to connect to server");
+      console.error("Login error:", err);
+
+      setError(
+        err.message || "Unable to connect to server"
+      );
+
     } finally {
       setLoading(false);
     }
@@ -64,13 +91,13 @@ function Login({ onLogin }) {
 
         {/* LEFT IMAGE SECTION */}
 
-  <div className="login-image-section">
-  <img
-    src="/library-tree.png"
-    alt="Tree of Knowledge Library"
-    className="library-tree-image"
-  />
-</div>
+        <div className="login-image-section">
+          <img
+            src="/library-tree.png"
+            alt="Tree of Knowledge Library"
+            className="library-tree-image"
+          />
+        </div>
 
         {/* RIGHT LOGIN SECTION */}
 
@@ -96,12 +123,18 @@ function Login({ onLogin }) {
 
             <div className="social-login">
 
-              <button type="button" className="social-btn">
+              <button
+                type="button"
+                className="social-btn"
+              >
                 <span className="facebook-icon">f</span>
                 Facebook
               </button>
 
-              <button type="button" className="social-btn">
+              <button
+                type="button"
+                className="social-btn"
+              >
                 <span className="google-icon">G</span>
                 Google
               </button>
@@ -119,15 +152,19 @@ function Login({ onLogin }) {
               <label>Email or Username</label>
 
               <div className="input-wrapper">
+
                 <Mail size={18} />
 
                 <input
                   type="email"
                   placeholder="Enter your email or username"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) =>
+                    setEmail(e.target.value)
+                  }
                   required
                 />
+
               </div>
 
               <label>Password</label>
@@ -140,14 +177,18 @@ function Login({ onLogin }) {
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) =>
+                    setPassword(e.target.value)
+                  }
                   required
                 />
 
                 <button
                   type="button"
                   className="password-toggle"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() =>
+                    setShowPassword(!showPassword)
+                  }
                 >
                   {showPassword ? (
                     <EyeOff size={18} />
@@ -163,6 +204,7 @@ function Login({ onLogin }) {
               <div className="login-options">
 
                 <label className="remember-label">
+
                   <input
                     type="checkbox"
                     checked={rememberMe}
@@ -172,13 +214,16 @@ function Login({ onLogin }) {
                   />
 
                   Remember Me
+
                 </label>
 
                 <button
                   type="button"
                   className="forgot-password"
                   onClick={() =>
-                    setError("Please contact your administrator to reset your password.")
+                    setError(
+                      "Please contact your administrator to reset your password."
+                    )
                   }
                 >
                   Forgot Password?
@@ -186,18 +231,24 @@ function Login({ onLogin }) {
 
               </div>
 
+              {/* ERROR MESSAGE */}
+
               {error && (
                 <p className="login-error">
                   {error}
                 </p>
               )}
 
+              {/* LOGIN BUTTON */}
+
               <button
                 type="submit"
                 className="login-button"
                 disabled={loading}
               >
-                {loading ? "Logging in..." : "Login"}
+                {loading
+                  ? "Logging in..."
+                  : "Login"}
               </button>
 
             </form>
